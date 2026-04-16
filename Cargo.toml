@@ -1,0 +1,29 @@
+[package]
+name = "lhss"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Research prototype of lattice-based HSS with an RNS/NTT hot path and bigint boundaries"
+
+[lib]
+name = "lhss"
+path = "src/lib.rs"
+
+[[bench]]
+name = "protocol"
+harness = false
+
+[[bench]]
+name = "preset_mul"
+harness = false
+
+[dependencies]
+rug = { version = "1.24", default-features = false, features = ["integer"] }
+rand = "0.8"
+rand_chacha = "0.3"
+rand_distr = "0.4"
+thiserror = "1"
+tfhe-ntt = { version = "0.7", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
